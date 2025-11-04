@@ -30,24 +30,24 @@ export default function SignInPage() {
             });
 
             if (result.error) {
-                setError(result.error.message || "Sign in failed");
+                setError(result.error.message || "登录失败");
             } else {
                 router.push("/dashboard");
             }
         } catch (err) {
-            setError("An unexpected error occurred");
+            setError("发生意外错误，请稍后再试");
         } finally {
             setIsLoading(false);
         }
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        <div className="min-h-screen flex items-center justify-center bg-background px-4 py-8">
             <Card className="w-full max-w-md">
                 <CardHeader className="text-center">
-                    <CardTitle className="text-2xl font-bold">Sign In</CardTitle>
+                    <CardTitle className="text-2xl font-bold">登录</CardTitle>
                     <CardDescription>
-                        Enter your email and password to access your account
+                        输入您的邮箱和密码以访问账户
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -58,46 +58,56 @@ export default function SignInPage() {
                             </Alert>
                         )}
                         <div className="space-y-2">
-                            <Label htmlFor="email">Email</Label>
+                            <Label htmlFor="email">邮箱地址</Label>
                             <Input
                                 id="email"
                                 type="email"
-                                placeholder="Enter your email"
+                                placeholder="输入您的邮箱地址"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
                                 disabled={isLoading}
+                                autoComplete="email"
                             />
                         </div>
                         <div className="space-y-2">
-                            <Label htmlFor="password">Password</Label>
+                            <Label htmlFor="password">密码</Label>
                             <Input
                                 id="password"
                                 type="password"
-                                placeholder="Enter your password"
+                                placeholder="输入您的密码"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
                                 disabled={isLoading}
+                                autoComplete="current-password"
                             />
+                        </div>
+                        <div className="text-right">
+                            <Link
+                                href="/forgot-password"
+                                className="text-sm text-primary hover:underline"
+                            >
+                                忘记密码？
+                            </Link>
                         </div>
                         <Button type="submit" className="w-full" disabled={isLoading}>
                             {isLoading ? (
                                 <>
                                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                    Signing in...
+                                    登录中...
                                 </>
                             ) : (
-                                "Sign In"
+                                "登录"
                             )}
                         </Button>
                     </form>
                 </CardContent>
                 <CardFooter className="text-center">
                     <p className="text-sm text-muted-foreground">
-                        Don&apos;t have an account?{" "}
+                        还没有账户？{" "}
                         <Link href="/sign-up" className="font-medium text-primary hover:underline">
-                            Sign up
+                            立即注册
                         </Link>
                     </p>
                 </CardFooter>
